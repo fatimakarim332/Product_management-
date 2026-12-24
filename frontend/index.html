@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProductHub — Product Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ProductHub</h1>
+          <span>Admin Dashboard</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">Menu</p>
+        <a href="#dashboardSection" class="nav-link active" data-section="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#productFormSection" class="nav-link" data-section="form">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>Add Product</span>
+        </a>
+        <a href="#productsTableSection" class="nav-link" data-section="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>All Products</span>
+        </a>
+        <a href="#categoriesSection" class="nav-link" data-section="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+            <line x1="7" y1="7" x2="7.01" y2="7" />
+          </svg>
+          <span>Categories</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-badge" id="connectionBadge">
+          <span class="status-dot loading" id="connectionDot"></span>
+          <div>
+            <strong>MongoDB API</strong>
+            <small id="connectionStatusText">Connecting...</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-wrapper">
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="page-title">Product Management</h2>
+            <p class="page-subtitle">Manage your inventory, prices, and stock easily</p>
+          </div>
+        </div>
+
+        <div class="navbar-right">
+          <div class="navbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              id="navSearchInput"
+              placeholder="Quick search products..."
+              aria-label="Quick search products"
+            />
+          </div>
+          <button type="button" class="btn btn-primary" id="quickAddBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN DASHBOARD BODY -->
+      <main class="content">
+        <!-- STATS CARDS SECTION -->
+        <section class="stats-grid" id="dashboardSection" aria-label="Dashboard Statistics">
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Total Products</p>
+              <h3 class="stat-value" id="totalProductsStat">0</h3>
+              <span class="stat-meta" id="totalUnitsMeta">0 total units in stock</span>
+            </div>
+            <div class="stat-icon icon-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Inventory Value</p>
+              <h3 class="stat-value" id="totalValueStat">$0.00</h3>
+              <span class="stat-meta">Combined price &times; quantity</span>
+            </div>
+            <div class="stat-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Low / Out of Stock</p>
+              <h3 class="stat-value" id="lowStockStat">0</h3>
+              <span class="stat-meta" id="outOfStockMeta">0 out of stock</span>
+            </div>
+            <div class="stat-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Active Categories</p>
+              <h3 class="stat-value" id="totalCategoriesStat">0</h3>
+              <span class="stat-meta">Unique product groups</span>
+            </div>
+            <div class="stat-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- ADD / EDIT PRODUCT FORM SECTION -->
+        <section class="card" id="productFormSection">
+          <div class="card-header">
+            <div>
+              <h3 id="formTitle">Add New Product</h3>
+              <p class="card-subtitle" id="formSubtitle">Fill in the details below to add a product to your inventory.</p>
+            </div>
+            <span class="mode-badge" id="formModeBadge">Add Mode</span>
+          </div>
+
+          <!-- novalidate disables default browser popups so our custom validation shows -->
+          <form id="productForm" novalidate>
+            <input type="hidden" id="editProductId" />
+
+            <div class="form-grid">
+              <!-- Product Name -->
+              <div class="form-group">
+                <label for="productName">Product Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="productName"
+                  name="productName"
+                  placeholder="e.g., Wireless Noise-Canceling Headphones"
+                  autocomplete="off"
+                />
+                <small class="error-text" id="nameError"></small>
+              </div>
+
+              <!-- Price -->
+              <div class="form-group">
+                <label for="productPrice">Price ($) <span class="required">*</span></label>
+                <input
+                  type="number"
+                  id="productPrice"
+                  name="productPrice"
+                  placeholder="e.g., 99.99"
+                  min="0.01"
+                  step="0.01"
+                />
+                <small class="error-text" id="priceError"></small>
+              </div>
+
+              <!-- Category -->
+              <div class="form-group">
+                <label for="productCategory">Category <span class="required">*</span></label>
+                <select id="productCategory" name="productCategory">
+                  <option value="">Select a category</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Home & Kitchen">Home &amp; Kitchen</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Books">Books</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="error-text" id="categoryError"></small>
+              </div>
+
+              <!-- Quantity -->
+              <div class="form-group">
+                <label for="productQuantity">Quantity <span class="required">*</span></label>
+                <input
+                  type="number"
+                  id="productQuantity"
+                  name="productQuantity"
+                  placeholder="e.g., 25"
+                  min="0"
+                  step="1"
+                />
+                <small class="error-text" id="quantityError"></small>
+              </div>
+
+              <!-- Image URL -->
+              <div class="form-group form-group-full">
+                <label for="productImage">Image URL <span class="optional">(optional)</span></label>
+                <div class="image-input-row">
+                  <input
+                    type="url"
+                    id="productImage"
+                    name="productImage"
+                    placeholder="https://example.com/product-image.jpg"
+                    autocomplete="off"
+                  />
+                  <div class="image-preview-box" id="imagePreviewBox" title="Image Preview">
+                    <span class="preview-placeholder">Preview</span>
+                    <img id="imagePreview" alt="Product preview" hidden />
+                  </div>
+                </div>
+                <small class="error-text" id="imageError"></small>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group form-group-full">
+                <label for="productDescription">Description <span class="required">*</span></label>
+                <textarea
+                  id="productDescription"
+                  name="productDescription"
+                  rows="3"
+                  placeholder="Write a short description about the product (minimum 10 characters)..."
+                ></textarea>
+                <small class="error-text" id="descriptionError"></small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span id="submitBtnText">Add Product</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+              <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PRODUCTS TABLE SECTION -->
+        <section class="card" id="productsTableSection">
+          <div class="card-header table-card-header">
+            <div>
+              <h3>Products Inventory</h3>
+              <p class="card-subtitle" id="tableCountText">Showing 0 of 0 products</p>
+            </div>
+
+            <!-- Search & Category Filter Toolbar -->
+            <div class="table-controls">
+              <div class="control-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search by name, category..."
+                  aria-label="Search products"
+                />
+              </div>
+
+              <select id="categoryFilter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Home & Kitchen">Home &amp; Kitchen</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Books">Books</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="clearFiltersBtn">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- API Error Banner (shown when backend/MongoDB request fails) -->
+          <div class="api-error-banner" id="apiErrorBanner" role="alert" hidden>
+            <span id="apiErrorText">Failed to load products from the server.</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="retryBtn">Retry</button>
+          </div>
+
+          <!-- Loading Indicator -->
+          <div class="table-loading" id="loadingIndicator" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="loadingText">Loading products from database...</span>
+          </div>
+
+          <div class="table-responsive" id="tableWrapper">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <!-- Rows are rendered dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+            <h4 id="emptyStateTitle">No products found</h4>
+            <p id="emptyStateText">Add your first product using the form above.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="emptyActionBtn" hidden>
+              Reset Search &amp; Filter
+            </button>
+          </div>
+        </section>
+
+        <!-- CATEGORIES SUMMARY SECTION -->
+        <section class="card" id="categoriesSection">
+          <div class="card-header">
+            <div>
+              <h3>Category Breakdown</h3>
+              <p class="card-subtitle">Click any category card to filter the products table quickly.</p>
+            </div>
+          </div>
+          <div class="category-chips-grid" id="categoryBreakdown">
+            <!-- Category cards generated dynamically by script.js -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
+    <div class="modal">
+      <div class="modal-icon-danger" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          <path d="M10 11v6" />
+          <path d="M14 11v6" />
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+        </svg>
+      </div>
+      <h3 id="deleteModalTitle">Delete Product?</h3>
+      <p id="deleteModalMessage">Are you sure you want to remove this product? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

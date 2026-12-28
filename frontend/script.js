@@ -4,8 +4,11 @@
    REST API requests using JavaScript Fetch API.
    ===================================================================== */
 
-// Backend API Base URL (matches PORT in backend/.env)
-const API_BASE_URL = "http://localhost:5000/api/products";
+// Backend API Base URL (same-origin on Express/Railway, localhost fallback for file://)
+const API_BASE_URL =
+  window.location.protocol === "file:"
+    ? "http://localhost:5000/api/products"
+    : "/api/products";
 const LOW_STOCK_LIMIT = 5;
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -139,7 +142,7 @@ async function apiRequest(url, options = {}) {
     });
   } catch {
     throw new Error(
-      "Cannot connect to backend server (http://localhost:5000). Make sure Node.js server and MongoDB are running."
+      "Cannot connect to backend server. Make sure the Express server and MongoDB are running."
     );
   }
 

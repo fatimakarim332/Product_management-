@@ -1,0 +1,15 @@
+{
+  "name": "producthub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProductHub full-stack Product Management App served by Express (Railway-ready)",
+  "scripts": {
+    "build": "npm --prefix backend ci --omit=dev",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "seed": "npm --prefix backend run seed"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

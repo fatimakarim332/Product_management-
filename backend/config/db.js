@@ -5,7 +5,7 @@ async function connectDB() {
   const mongoUri = process.env.MONGO_URI;
 
   if (!mongoUri) {
-    console.error("ERROR: MONGO_URI is missing in backend/.env file.");
+    console.error("ERROR: MONGO_URI is missing. Set it in backend/.env locally or in Railway Variables.");
     process.exit(1);
   }
 
@@ -15,7 +15,7 @@ async function connectDB() {
   } catch (error) {
     console.error(`MongoDB Connection Error: ${error.message}`);
     console.error(
-      "Tip: Check that local MongoDB is running OR update MONGO_URI in backend/.env with your MongoDB Atlas URI."
+      "Tip: Check that MongoDB is running OR verify MONGO_URI in backend/.env / Railway Variables (and Atlas IP allowlist)."
     );
     process.exit(1);
   }

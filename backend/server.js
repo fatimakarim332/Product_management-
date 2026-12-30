@@ -7,6 +7,9 @@ import mongoose from "mongoose";
 import connectDB from "./config/db.js";
 import logger from "./middleware/logger.js";
 import productRoutes from "./routes/productRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import customerRoutes from "./routes/customerRoutes.js";
+import { customerOrderRouter, adminOrderRouter } from "./routes/orderRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,12 +36,24 @@ app.get("/api/health", (req, res) => {
       getSingleProduct: "GET /api/products/:id",
       createProduct: "POST /api/products",
       updateProduct: "PUT /api/products/:id",
-      deleteProduct: "DELETE /api/products/:id"
+      deleteProduct: "DELETE /api/products/:id",
+      customerSignup: "POST /api/auth/signup",
+      login: "POST /api/auth/login",
+      logout: "POST /api/auth/logout",
+      currentUser: "GET /api/auth/me",
+      customerProfile: "GET /api/customer/profile",
+      placeOrder: "POST /api/orders",
+      myOrders: "GET /api/orders/my",
+      adminOrders: "GET /api/admin/orders"
     }
   });
 });
 
 app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/customer", customerRoutes);
+app.use("/api/orders", customerOrderRouter);
+app.use("/api/admin/orders", adminOrderRouter);
 
 // ==================== SERVE FRONTEND (STATIC + SPA FALLBACK) ====================
 app.use(express.static(frontendDir));

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Login &amp; Signup — ProductHub Store</title>
+  <link rel="stylesheet" href="customer.css" />
+</head>
+<body data-page="auth" class="auth-body">
+  <div class="auth-bg-orb auth-orb-1" aria-hidden="true"></div>
+  <div class="auth-bg-orb auth-orb-2" aria-hidden="true"></div>
+
+  <!-- Minimal Auth Topbar -->
+  <header class="auth-topbar">
+    <div class="container auth-topbar-inner">
+      <a href="customer.html" class="brand" aria-label="ProductHub Store Home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+        </div>
+        <div>
+          <strong class="brand-name">ProductHub</strong>
+          <span class="brand-tag">Customer Store</span>
+        </div>
+      </a>
+
+      <div class="auth-topbar-links">
+        <a href="customer.html" class="btn btn-outline btn-sm">Store Home</a>
+        <a href="welcome.html" class="btn btn-outline btn-sm hide-xs">Welcome Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="authHeading">
+      <div class="auth-card-head">
+        <span class="role-badge-customer">Customer Account</span>
+        <h1 id="authHeading">Sign in to ProductHub</h1>
+        <p id="authSubheading">Access your Customer account, manage your profile, and keep shopping seamlessly.</p>
+      </div>
+
+      <!-- Already Logged-In Card -->
+      <div class="auth-logged-in" id="authLoggedInBox" hidden>
+        <div class="logged-in-avatar" id="loggedInAvatar">C</div>
+        <h2 id="loggedInName">Customer</h2>
+        <p id="loggedInEmail">customer@example.com</p>
+        <span class="role-badge-customer">Role: Customer</span>
+        <div class="logged-in-actions">
+          <a href="customer.html" class="btn btn-emerald btn-block">Continue to Store</a>
+          <button type="button" class="btn btn-outline btn-block" id="authPageLogoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <!-- Auth Tabs & Forms -->
+      <div id="authFormsWrapper">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-tab active" role="tab" aria-selected="true" id="loginTabBtn">
+            Login
+          </button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" id="signupTabBtn">
+            Create Account
+          </button>
+        </div>
+
+        <div class="auth-alert" id="authAlert" role="alert" hidden></div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <small class="field-error" id="loginEmailError"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="pw-toggle" data-toggle-target="loginPassword" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <small class="field-error" id="loginPasswordError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">
+            Login as Customer
+          </button>
+
+          <p class="auth-switch-text">
+            New to ProductHub?
+            <button type="button" class="text-link" id="switchToSignupBtn">Create a Customer account</button>
+          </p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" class="auth-form" novalidate hidden>
+          <div class="auth-field">
+            <label for="signupName">Full Name</label>
+            <input
+              type="text"
+              id="signupName"
+              placeholder="e.g., Ali Raza"
+              autocomplete="name"
+              required
+            />
+            <small class="field-error" id="signupNameError"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupEmail">Email Address</label>
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <small class="field-error" id="signupEmailError"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupPassword">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="pw-toggle" data-toggle-target="signupPassword" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <small class="field-error" id="signupPasswordError"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="signupConfirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="pw-toggle" data-toggle-target="signupConfirmPassword" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <small class="field-error" id="signupConfirmError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-emerald btn-block btn-lg" id="signupSubmitBtn">
+            Create Customer Account
+          </button>
+
+          <p class="auth-role-note">
+            Public signup creates a <strong>Customer</strong> account only. Admin roles and permissions are managed separately.
+          </p>
+
+          <p class="auth-switch-text">
+            Already have an account?
+            <button type="button" class="text-link" id="switchToLoginBtn">Login here</button>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="customer.js"></script>
+</body>
+</html>

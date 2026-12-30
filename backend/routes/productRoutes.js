@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import { Product } from "../models/Product.js";
+import { protectAdminMutations } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 const LOW_STOCK_LIMIT = 5;
@@ -125,8 +126,8 @@ router.get("/:id", async (req, res, next) => {
 });
 
 // ==================== 3. CREATE NEW PRODUCT ====================
-// POST /api/products
-router.post("/", async (req, res, next) => {
+// POST /api/products (Admin permission enforced when token is provided or STRICT_ADMIN_AUTH=true)
+router.post("/", protectAdminMutations, async (req, res, next) => {
   try {
     if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
       const error = new Error("Request body must be a JSON object.");
@@ -148,8 +149,8 @@ router.post("/", async (req, res, next) => {
 });
 
 // ==================== 4. UPDATE PRODUCT ====================
-// PUT /api/products/:id
-router.put("/:id", async (req, res, next) => {
+// PUT /api/products/:id (Admin permission enforced when token is provided or STRICT_ADMIN_AUTH=true)
+router.put("/:id", protectAdminMutations, async (req, res, next) => {
   try {
     const { id } = req.params;
 
@@ -201,8 +202,8 @@ router.put("/:id", async (req, res, next) => {
 });
 
 // ==================== 5. DELETE PRODUCT ====================
-// DELETE /api/products/:id
-router.delete("/:id", async (req, res, next) => {
+// DELETE /api/products/:id (Admin permission enforced when token is provided or STRICT_ADMIN_AUTH=true)
+router.delete("/:id", protectAdminMutations, async (req, res, next) => {
   try {
     const { id } = req.params;
 

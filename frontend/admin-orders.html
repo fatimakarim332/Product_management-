@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Orders — ProductHub Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .order-status-select {
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .order-status-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .status-pill-pending { background: var(--warning-bg); color: var(--warning); }
+    .status-pill-processing { background: var(--primary-light); color: var(--primary); }
+    .status-pill-shipped { background: var(--info-bg); color: var(--info); }
+    .status-pill-delivered { background: var(--success-bg); color: var(--success); }
+    .status-pill-cancelled { background: var(--danger-bg); color: var(--danger); }
+    .orders-detail-modal {
+      max-width: 560px;
+      text-align: left;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .order-detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .order-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .order-detail-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    .order-detail-box span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .order-items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+    .order-items-table th,
+    .order-items-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .order-items-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-muted);
+    }
+    .order-detail-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .order-sub-text {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .order-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <!-- ==================== ADMIN SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Admin Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ProductHub</h1>
+          <span>Admin Dashboard</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">Menu</p>
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Products Dashboard</span>
+        </a>
+        <a href="admin-orders.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+            <line x1="9" y1="16" x2="13" y2="16" />
+          </svg>
+          <span>Customer Orders</span>
+        </a>
+        <a href="customer.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Customer Store</span>
+        </a>
+        <a href="welcome.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          <span>Welcome Portal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-badge">
+          <span class="status-dot loading" id="connectionDot"></span>
+          <div>
+            <strong>MongoDB Orders</strong>
+            <small id="connectionStatusText">Connecting...</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-wrapper">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="page-title">Customer Orders</h2>
+            <p class="page-subtitle">View and manage orders placed from the Customer Store</p>
+          </div>
+        </div>
+
+        <div class="navbar-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshOrdersBtn">Refresh Orders</button>
+          <a href="index.html" class="btn btn-primary btn-sm">Back to Products</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- STATS GRID -->
+        <section class="stats-grid" aria-label="Order Statistics">
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Total Orders</p>
+              <h3 class="stat-value" id="totalOrdersStat">0</h3>
+              <span class="stat-meta" id="cancelledOrdersMeta">0 cancelled</span>
+            </div>
+            <div class="stat-icon icon-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Total Revenue</p>
+              <h3 class="stat-value" id="totalRevenueStat">$0.00</h3>
+              <span class="stat-meta">Excludes cancelled orders</span>
+            </div>
+            <div class="stat-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Pending Orders</p>
+              <h3 class="stat-value" id="pendingOrdersStat">0</h3>
+              <span class="stat-meta" id="processingOrdersMeta">0 processing</span>
+            </div>
+            <div class="stat-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <p class="stat-label">Delivered Orders</p>
+              <h3 class="stat-value" id="deliveredOrdersStat">0</h3>
+              <span class="stat-meta" id="shippedOrdersMeta">0 shipped</span>
+            </div>
+            <div class="stat-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- ORDERS TABLE -->
+        <section class="card">
+          <div class="card-header table-card-header">
+            <div>
+              <h3>All Customer Orders</h3>
+              <p class="card-subtitle" id="ordersCountText">Showing 0 orders</p>
+            </div>
+
+            <div class="table-controls">
+              <div class="control-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="orderSearchInput" placeholder="Search order #, customer..." aria-label="Search orders" />
+              </div>
+
+              <select id="orderStatusFilter" aria-label="Filter orders by status">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="clearOrderFiltersBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="api-error-banner" id="ordersErrorBanner" role="alert" hidden>
+            <span id="ordersErrorText">Failed to load customer orders.</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="ordersRetryBtn">Retry</button>
+          </div>
+
+          <div class="table-loading" id="ordersLoading" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading customer orders from MongoDB...</span>
+          </div>
+
+          <div class="table-responsive" id="ordersTableWrapper">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total Price</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                  <th class="text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="ordersEmptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+              </svg>
+            </div>
+            <h4>No customer orders found</h4>
+            <p>Orders placed by customers in the Customer Store will appear here automatically.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div class="modal-backdrop" id="orderDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailOrderNumber" hidden>
+    <div class="modal orders-detail-modal">
+      <div class="order-detail-head">
+        <div>
+          <h3 id="detailOrderNumber">ORD-000</h3>
+          <span class="order-sub-text" id="detailOrderDate"></span>
+        </div>
+        <span class="badge" id="detailOrderStatus">Pending</span>
+      </div>
+
+      <div class="order-detail-grid">
+        <div class="order-detail-box">
+          <span>Customer</span>
+          <strong id="detailCustomerName">&mdash;</strong>
+          <small class="order-sub-text" id="detailCustomerEmail"></small>
+        </div>
+        <div class="order-detail-box">
+          <span>Phone &amp; Payment</span>
+          <strong id="detailPhone">&mdash;</strong>
+          <small class="order-sub-text" id="detailPayment"></small>
+        </div>
+        <div class="order-detail-box" style="grid-column: 1 / -1;">
+          <span>Delivery Address</span>
+          <strong id="detailAddress">&mdash;</strong>
+          <small class="order-sub-text" id="detailNotes"></small>
+        </div>
+      </div>
+
+      <table class="order-items-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th class="text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="detailItemsBody"></tbody>
+      </table>
+
+      <div class="order-detail-total">
+        <span>Order Total Price</span>
+        <span id="detailTotalPrice">$0.00</span>
+      </div>
+
+      <div class="modal-actions" style="justify-content: flex-end; margin-top: 18px;">
+        <button type="button" class="btn btn-secondary" id="closeDetailModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="admin-orders.js"></script>
+</body>
+</html>

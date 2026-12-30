@@ -8,10 +8,12 @@
    Does NOT modify Admin Side or backend files.
    ===================================================================== */
 
-const API_BASE_URL = "http://localhost:5000/api/products";
-const AUTH_API_URL = "http://localhost:5000/api/auth";
-const CUSTOMER_API_URL = "http://localhost:5000/api/customer";
-const ORDERS_API_URL = "http://localhost:5000/api/orders";
+// Same origin when served by Express; localhost only when opened as a file
+const API_ORIGIN = window.location.protocol === "file:" ? "http://localhost:5000" : "";
+const API_BASE_URL = `${API_ORIGIN}/api/products`;
+const AUTH_API_URL = `${API_ORIGIN}/api/auth`;
+const CUSTOMER_API_URL = `${API_ORIGIN}/api/customer`;
+const ORDERS_API_URL = `${API_ORIGIN}/api/orders`;
 const CART_STORAGE_KEY = "producthub_customer_cart";
 const AUTH_TOKEN_KEY = "producthub_customer_token";
 const AUTH_USER_KEY = "producthub_customer_user";
@@ -178,7 +180,7 @@ async function fetchJson(url, options = {}) {
     });
   } catch {
     throw new Error(
-      "Cannot connect to backend server (http://localhost:5000). Please start Node.js server and MongoDB."
+      "Cannot connect to the server. Please try again in a moment."
     );
   }
 

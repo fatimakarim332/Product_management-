@@ -4,7 +4,11 @@
    Uses the same MongoDB database as Admin Products & Customer Store.
    ===================================================================== */
 
-const ADMIN_ORDERS_API = "http://localhost:5000/api/admin/orders";
+// Same origin when served by Express; localhost only when opened as a file
+const ADMIN_ORDERS_API =
+  window.location.protocol === "file:"
+    ? "http://localhost:5000/api/admin/orders"
+    : "/api/admin/orders";
 const STATUS_OPTIONS = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
 
 let orders = [];
@@ -224,7 +228,7 @@ async function fetchOrders() {
     ordersLoading.hidden = true;
     ordersErrorText.textContent =
       error instanceof TypeError
-        ? "Cannot connect to backend server (http://localhost:5000). Make sure Node.js server and MongoDB are running."
+        ? "Cannot connect to the server. Please try again in a moment."
         : error.message;
     ordersErrorBanner.hidden = false;
     showToast(ordersErrorText.textContent, "error");
